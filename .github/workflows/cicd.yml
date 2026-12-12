@@ -43,6 +43,11 @@ jobs:
         run: npm run typecheck
 
       - name: Expo Doctor
+        # Skip the SDK dependency-version check: Expo ships patch releases
+        # often, and patch-level drift shouldn't block CI. Run
+        # `npx expo install --check` manually before SDK upgrades.
+        env:
+          EXPO_DOCTOR_SKIP_DEPENDENCY_VERSION_CHECK: "1"
         run: npx expo-doctor
 
   # ── Only on main push / manual dispatch ──────────────────
